@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sponsor Signal Scanner</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">DeFranco Media GTM</p>
+          <h1>Sponsor Signal Scanner</h1>
+        </div>
+        <span class="status">{{ "YouTube API enabled" if youtube_enabled else "CSV demo mode" }}</span>
+      </section>
+
+      <section class="panel">
+        <form method="post" action="/sponsor-scanner/run" enctype="multipart/form-data">
+          <label for="creator_csv">Creator/show CSV</label>
+          <input id="creator_csv" name="creator_csv" type="file" accept=".csv" />
+          <p class="helper">Leave blank to run the included 20-creator sample list.</p>
+
+          <button type="submit">Scan sponsor signals</button>
+        </form>
+
+        <h2>V1 Guardrails</h2>
+        <ul>
+          <li>YouTube only.</li>
+          <li>No LinkedIn scraping.</li>
+          <li>No automatic HubSpot push or outreach.</li>
+          <li>Human review required before any brand action.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ lead.name }} | ISY Lead Queue</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Human review required</p>
+          <h1>{{ lead.name }}</h1>
+        </div>
+        <span class="status">{{ lead.status.value }}</span>
+      </section>
+
+      <section class="panel">
+        <div class="summary">
+          <div>
+            <span>Type</span>
+            <strong>{{ lead.type.value }}</strong>
+          </div>
+          <div>
+            <span>Priority</span>
+            <strong>{{ lead.priority.value }}</strong>
+          </div>
+          <div>
+            <span>Coverage</span>
+            <strong>{{ ", ".join(lead.coverage) }}</strong>
+          </div>
+          <div>
+            <span>Domain</span>
+            <strong>{{ lead.domain or "n/a" }}</strong>
+          </div>
+        </div>
+
+        <h2>Review Prompt</h2>
+        <pre class="prompt">{{ lead.review_prompt }}</pre>
+
+        <h2>Package Fit</h2>
+        <ul>
+          {% for item in lead.package_fit.recommendations %}
+            <li><strong>{{ item.package }}</strong>: {{ item.reason }}</li>
+          {% endfor %}
+        </ul>
+
+        <h2>Signals</h2>
+        <ul>
+          {% for signal in lead.enrichment_data.signals %}
+            <li>{{ signal }}</li>
+          {% else %}
+            <li>No strong V1 signals found yet.</li>
+          {% endfor %}
+        </ul>
+
+        {% if lead.duplicates %}
+          <h2>Potential Duplicates</h2>
+          <ul>
+            {% for duplicate in lead.duplicates %}
+              <li>{{ duplicate.name or duplicate.domain }} — {{ duplicate.confidence }} ({{ ", ".join(duplicate.match_reasons) }})</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        <h2>Manual HubSpot Payload</h2>
+        <pre class="payload">{{ lead.hubspot_payload }}</pre>
+
+        <div class="actions">
+          <a class="button secondary" href="/">Add another lead</a>
+          <a class="button secondary" href="/api/leads/{{ lead.id }}">View JSON</a>
+          <a class="button secondary" href="/api/leads/{{ lead.id }}/hubspot-payload">HubSpot payload</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

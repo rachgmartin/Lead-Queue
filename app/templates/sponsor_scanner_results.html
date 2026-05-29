@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sponsor Signal Scanner Results</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell wide">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Human review required</p>
+          <h1>Sponsor Findings</h1>
+        </div>
+        <span class="status">{{ findings|length }} signals</span>
+      </section>
+
+      <section class="panel">
+        <div class="actions top-actions">
+          <a class="button secondary" href="/sponsor-scanner">Run another scan</a>
+          <a class="button secondary" href="/sponsor-scanner/download/{{ output_name }}">Download CSV</a>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Brand</th>
+                <th>Creator/Show</th>
+                <th>Score</th>
+                <th>Package Fit</th>
+                <th>Why Pursue</th>
+                <th>Next Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for finding in findings[:25] %}
+                <tr>
+                  <td><strong>{{ finding.detected_brand }}</strong><br /><span>{{ finding.sponsor_category }}</span></td>
+                  <td>{{ finding.scanned_creator_show }}</td>
+                  <td>{{ finding.brand_priority_score }}</td>
+                  <td>{{ finding.recommended_package_fit }}</td>
+                  <td>{{ finding.why_pursue_this_brand }}</td>
+                  <td>{{ finding.suggested_next_action }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
